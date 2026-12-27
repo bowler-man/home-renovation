@@ -1,0 +1,62 @@
+<!doctype html><html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Our Home Renovation</title><meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#243d34;font:14px Arial;display:flex;height:100dvh}main{flex:1;position:relative;min-width:0;background:linear-gradient(#a6ccdc,#faf6e9 60%)}canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}aside{width:304px;padding:28px 23px;overflow:auto}h1{font:36px/1.02 Georgia;margin:14px 0}b{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#876043}p{line-height:1.5;margin:12px 0 20px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 21px}button{font:inherit;color:inherit;background:transparent;border:1px solid #c2c6bb;border-radius:6px;padding:10px 3px;cursor:pointer}button.on,button:hover{background:#254b40;color:white}label{display:block;margin:11px 0}input{accent-color:#295849;vertical-align:middle}small{display:block;line-height:1.5;color:#62695f;border-top:1px solid #cacbc1;padding-top:13px;margin-top:19px}footer{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border-radius:30px;padding:9px 15px;background:#14251ed9;color:white;font-size:12px;white-space:nowrap}#desc{min-height:65px} @media(max-width:780px){body{display:block;overflow:auto}main{height:55dvh;position:sticky;top:0}aside{width:100%;padding:15px}h1{font-size:25px}nav{grid-template-columns:repeat(3,1fr)}#desc{min-height:0}}
+nav{margin:10px 0;gap:4px}button{font-size:13px;padding:7px 2px}aside{padding:19px 18px}h1{font-size:30px;margin:8px 0}label{margin:6px 0}#desc{min-height:0;font-size:13px;margin:9px 0 13px}#status{background:#e5e8de;padding:8px;font-size:12px;margin:7px 0 12px}b{display:block;margin-top:13px}aside>b:first-child{margin:0}footer{pointer-events:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}#tip{font-size:12px;line-height:1.4;color:#58665c;margin:8px 0}footer{max-width:97%;white-space:normal;width:max-content;text-align:center}#before.on,#after.on{background:#945c39}nav button{padding:5px 1px}aside{scrollbar-width:thin}#pad{display:none}#pad button{width:48px;height:46px;color:white;background:#162821cc;font-size:21px;touch-action:none;user-select:none;border:1px solid #ffffff77}
+@media(pointer:coarse),(max-width:780px){
+main.moving #pad{display:grid;grid-template-columns:repeat(3,48px);gap:4px;position:absolute;bottom:12px;left:12px}
+main.moving footer{display:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+main{flex:0 0 54dvh;position:relative;height:auto}aside{flex:1;min-height:0;overflow:auto;width:100%;padding:12px 14px 46px}
+h1{font-size:25px;margin:3px 0}nav{grid-template-columns:repeat(3,1fr)}button,nav button{font-size:14px;min-height:42px}label{min-height:32px;display:flex;align-items:center;gap:5px;margin:1px 0}input[type=checkbox]{width:19px;height:19px}footer{bottom:8px;font-size:11px;padding:7px 10px}select{max-width:65%}
+}
+@media(orientation:landscape) and (max-height:540px){body{flex-direction:row}main{flex:1;height:100dvh}aside{flex:0 0 249px}nav{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}#areaBar{position:sticky;top:-1px;background:#f6f4ed;padding:9px 0 6px;z-index:4}#areaBar label{min-height:0;color:#55685f;font-size:12px;margin:2px 0 6px}#area{width:100%;max-width:100%;border:1px solid #93a69a;border-radius:7px;padding:9px;color:#204137;background:#fffef9;font:19px Georgia;cursor:pointer}nav{margin:5px 0 10px;gap:6px}nav button{min-height:37px;font-size:13px}#desc{margin:9px 0 15px}#tools{border-top:1px solid #cacbc1;margin-top:13px;padding-top:4px}#tools label{margin:9px 0}#tools b{margin-bottom:11px}details{margin-top:18px;color:#6b746b}summary{font-size:12px;cursor:pointer}small{padding:8px 0;border:0;margin:4px 0}#tools input[type=range]{min-width:0}#area:focus-visible{outline:2px solid #985631}#tip{margin-bottom:6px}
+@media(max-width:780px),(pointer:coarse){#areaBar{display:flex;align-items:center;gap:9px;padding-top:6px}#areaBar label{min-width:95px}#area{font-size:16px}nav button{min-height:42px}#tools label{margin:3px 0}aside{padding-top:5px}#desc{margin:6px 0 9px}}
+@media(orientation:landscape) and (max-height:540px){#areaBar label{display:none}}
+#photoPanel{position:absolute;inset:0;background:#18241f;z-index:6;display:grid;place-items:center;overflow:hidden}
+#photoPanel img{width:100%;height:100%;object-fit:contain;position:absolute;touch-action:pan-y pinch-zoom}
+#photoPanel button{background:#13251fe6;color:white;border:1px solid #ffffff60;position:absolute;min-width:44px;font-size:25px;border-radius:25px;min-height:44px;line-height:1}
+#previousImage{left:12px}#nextImage{right:12px}
+#photoPanel #back3d{bottom:14px;right:14px;padding:9px 15px;font-size:14px}
+#photoLabel{position:absolute;top:14px;left:14px;padding:9px 13px;font-size:12px;background:#13251fe6;color:white;border-radius:24px}
+#seePhoto{background:#915937;color:white;width:100%;border:0;min-height:41px;font-weight:600;margin-top:6px}
+#seePhoto:hover{background:#764329}
+aside.gallery #tools,aside.gallery #tip,aside.gallery .pair,aside.gallery #seePhoto,main.gallery footer,main.gallery #pad{display:none}
+#photoNav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+#photoNav button{display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;line-height:1.25;padding:0;border:1px solid #c3cabe}
+#photoNav img{width:100%;aspect-ratio:1.6;object-fit:cover}
+#photoNav span{padding:7px 9px}
+#photoNav .on{outline:2px solid #26473f;outline-offset:1px}
+@media(max-width:780px),(pointer:coarse){#photoNav{grid-template-columns:repeat(3,1fr)}#photoNav span{font-size:12px;padding:6px}#photoLabel{font-size:11px;top:6px;left:8px}#photoPanel #back3d{bottom:6px;right:9px;min-height:38px}#photoPanel button{font-size:21px}#previousImage{left:4px}#nextImage{right:4px}}
+@media(orientation:landscape) and (max-height:540px){#photoNav{grid-template-columns:1fr 1fr}}
+body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{appearance:none;background:#fffef9 url("chevron.svg") no-repeat right 12px center;padding-right:30px}#desc,nav button,#tip,button{font-size:14px}</style><main><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
+<b>Our Home Renovation &nbsp; / &nbsp; Concept 10</b>
+<div id=areaBar><label for=area>Explore by area</label><select id=area aria-label="Explore by area"></select></div>
+<button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><nav></nav><p id=desc></p>
+<div class=pair><button id=orbit class=on>Orbit</button><button id=fps>Walk · F</button></div>
+<label><input type=checkbox id=drive checked> Show car route and open gates</label>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px">Gate<input id=travel type=range min=0 max=100 value=47 style="flex:1;min-width:0">Parking</div>
+<label><input id=pit type=checkbox checked> Fire bowl and four chairs</label>
+<label><input id=hard type=checkbox> Paving instead of gravel surround</label>
+
+<div class=pair><button id=before>Existing</button><button id=after class=on>Proposed</button></div>
+<label><input type=checkbox checked id=office> Open office double doors</label><label><input type=checkbox id=corner> Open both corner cupboards</label><label><input type=checkbox checked id=tasks> Under-cabinet lighting</label><label><input type=checkbox checked id=kit> Baking equipment</label><label>Open storage <select style="padding:5px;border:1px solid #b2b9a9;background:#fffdf6;color:#254b40" id=storage><option value="0">Closed</option><option value="1">Four deep drawers</option><option value="2">Breakfast counter</option><option value="3">End wall</option></select></label><div id=tip>Arrow keys start the walkthrough. Drag to orbit.</div>
+<b>Test the view</b>
+<label><input id=slider type=checkbox checked> Slide door open</label>
+<label><input id=visitor type=checkbox checked> Visitor in red</label>
+<div style="display:flex;align-items:center;justify-content:space-between">Gate<input style="width:58%" id=progress type=range min=0 max=100 value=0>Steps</div>
+<button id=look style="width:100%;margin-top:6px">Look towards visitor</button><p id=status></p>
+<b>Future dog fence</b>
+<label><input id=dog type=checkbox checked> Divide the garden</label>
+<label><input id=vehicle type=checkbox> Open 3.8 m vehicle gate</label>
+<label><input id=ped type=checkbox> Open patio gate</label>
+<b>Compare</b>
+<label><input id=mainGate type=checkbox> Open corner gate</label>
+<label><input id=cut type=checkbox> Lift house roof</label>
+<label><input id=proposal type=checkbox checked> Patio extension</label>
+<label><input id=canopy type=checkbox checked> Metal and opal roof</label>
+<label><input id=privacy type=checkbox checked> Timber screen and return</label>
+<label><input id=airy type=checkbox> Wider gaps between slats</label>
+<label><input id=route type=checkbox> Show walking routes</label>
+<small>Locations are scaled from photographed plans. The gate centre is inferred from the street corner. The route shows a sample car, not a certified turning assessment. Gold leads from the drive, blue to the pool. The visitor test samples the head and shoulders from the camera, ignoring glass. The model assumes a 1.60 m standing eye height. Check actual positions, levels and clearances on site. Interior and dimensions estimated from photos and plans. Renovation assumes the short tiled fridge divider can be removed. Verify structure, services and appliance clearances before construction.</small></aside>
+<script src="three.min.js"></script><script src="viewer.js"></script></html>
