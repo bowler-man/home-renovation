@@ -29,16 +29,28 @@ aside.gallery #tools,aside.gallery #tip,aside.gallery .pair,aside.gallery #seePh
 #photoNav .on{outline:2px solid #26473f;outline-offset:1px}
 @media(max-width:780px),(pointer:coarse){#photoNav{grid-template-columns:repeat(3,1fr)}#photoNav span{font-size:12px;padding:6px}#photoLabel{font-size:11px;top:6px;left:8px}#photoPanel #back3d{bottom:6px;right:9px;min-height:38px}#photoPanel button{font-size:21px}#previousImage{left:4px}#nextImage{right:4px}}
 @media(orientation:landscape) and (max-height:540px){#photoNav{grid-template-columns:1fr 1fr}}
-body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{appearance:none;background:#fffef9 url("chevron.svg") no-repeat right 12px center;padding-right:30px}#desc,nav button,#tip,button{font-size:14px}</style><main><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
+body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{appearance:none;background:#fffef9 url("chevron.svg") no-repeat right 12px center;padding-right:30px}#desc,nav button,#tip,button{font-size:14px}main.gallery #lightPanel,main.gallery .lil-gui{display:none!important}main .lil-gui button{padding:0;border:none}main .lil-gui input{margin:0} 
+#colourBlock{margin:10px 0 12px}
+#colourBlock.existingOnly{display:none}
+#colourBlock small{display:block;margin:0 0 7px;padding:0;border:0;color:#40554d;font:13px Arial}
+#palette{display:flex;gap:3px}
+#palette button{flex:1;min-width:0;border:1px solid transparent;padding:4px 1px;background:none;font:11px Arial;color:#273932;border-radius:6px;line-height:13px}
+#palette button::before{content:'';display:block;width:30px;height:30px;border-radius:50%;background:linear-gradient(#f2ead9 0 37%,var(--finish) 37%);margin:0 auto 4px;border:1px solid #0002}
+#palette button[aria-pressed=true]{border-color:#265248;background:#e5ede5}
+#palette button:hover{background:#e5ede5}
+@media(max-width:1150px){#palette button{font-size:10px;overflow-wrap:anywhere}}
+</style><main><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
 <b>Our Home Renovation &nbsp; / &nbsp; Concept 10</b>
 <div id=areaBar><label for=area>Explore by area</label><select id=area aria-label="Explore by area"></select></div>
 <button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><nav></nav><p id=desc></p>
 <div class=pair><button id=orbit class=on>Orbit</button><button id=fps>Walk · F</button></div>
 <label><input type=checkbox id=drive checked> Show car route and open gates</label>
-<div style="display:flex;align-items:center;gap:6px;font-size:12px">Gate<input id=travel type=range min=0 max=100 value=47 style="flex:1;min-width:0">Parking</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px">Street<input id=travel type=range min=0 max=100 value=47 style="flex:1;min-width:0">Parking</div>
 <label><input id=pit type=checkbox checked> Fire bowl and four chairs</label>
 <label><input id=hard type=checkbox> Paving instead of gravel surround</label>
 
+<div id=colourBlock><small>Warm white uppers · Choose the base colour</small><div id=palette role=group aria-label="Lower cupboard colour"></div></div>
+<label><input type=checkbox checked id=bench> Rolling basket bench</label>
 <div class=pair><button id=before>Existing</button><button id=after class=on>Proposed</button></div>
 <label><input type=checkbox checked id=office> Open office double doors</label><label><input type=checkbox id=corner> Open both corner cupboards</label><label><input type=checkbox checked id=tasks> Under-cabinet lighting</label><label><input type=checkbox checked id=kit> Baking equipment</label><label>Open storage <select style="padding:5px;border:1px solid #b2b9a9;background:#fffdf6;color:#254b40" id=storage><option value="0">Closed</option><option value="1">Four deep drawers</option><option value="2">Breakfast counter</option><option value="3">End wall</option></select></label><div id=tip>Arrow keys start the walkthrough. Drag to orbit.</div>
 <b>Test the view</b>
@@ -51,6 +63,7 @@ body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{
 <label><input id=vehicle type=checkbox> Open 3.8 m vehicle gate</label>
 <label><input id=ped type=checkbox> Open patio gate</label>
 <b>Compare</b>
+<label style="display:grid;gap:6px;margin:12px 0"><span>Move along pavement · <output id=sidePos>Centre</output></span><input type=range id=sidewalk min=-5 max=8 step=.1 value=0 style="width:100%;margin:0" aria-label="Position along pavement"></label>
 <label><input id=mainGate type=checkbox> Open corner gate</label>
 <label><input id=cut type=checkbox> Lift house roof</label>
 <label><input id=proposal type=checkbox checked> Patio extension</label>
@@ -58,5 +71,5 @@ body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{
 <label><input id=privacy type=checkbox checked> Timber screen and return</label>
 <label><input id=airy type=checkbox> Wider gaps between slats</label>
 <label><input id=route type=checkbox> Show walking routes</label>
-<small>Locations are scaled from photographed plans. The gate centre is inferred from the street corner. The route shows a sample car, not a certified turning assessment. Gold leads from the drive, blue to the pool. The visitor test samples the head and shoulders from the camera, ignoring glass. The model assumes a 1.60 m standing eye height. Check actual positions, levels and clearances on site. Interior and dimensions estimated from photos and plans. Renovation assumes the short tiled fridge divider can be removed. Verify structure, services and appliance clearances before construction.</small></aside>
-<script src="three.min.js"></script><script src="viewer.js"></script></html>
+<small>Locations are scaled from photographed plans. The gate is at the garden end of the panhandle. The approach is estimated at 23.4° to the garden boundary, with level paving and assumed 1.88 m outer walls. The neighbouring driveway width, paving and end position are estimates. The route shows a sample car, not a certified turning assessment. Gold leads from the drive, blue to the pool. The visitor test samples the head and shoulders from the camera, ignoring glass. The model assumes a 1.60 m standing eye height. Check actual positions, levels and clearances on site. Interior and dimensions estimated from photos and plans. Renovation assumes the short tiled fridge divider can be removed. Verify structure, services and appliance clearances before construction.</small></aside>
+<script src="viewer.js"></script></html>
