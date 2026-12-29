@@ -23,7 +23,8 @@ h1{font-size:25px;margin:3px 0}nav{grid-template-columns:repeat(3,1fr)}button,na
 #seePhoto:hover{background:#764329}
 aside.gallery #tools,aside.gallery #tip,aside.gallery .pair,aside.gallery #seePhoto,main.gallery footer,main.gallery #pad{display:none}
 #photoNav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
-#photoNav button{display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;line-height:1.25;padding:0;border:1px solid #c3cabe}
+#photoNav button canvas{position:absolute;inset:0 auto auto 0;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;pointer-events:none}
+#photoNav button{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;line-height:1.25;padding:0;border:1px solid #c3cabe}
 #photoNav img{width:100%;aspect-ratio:1.6;object-fit:cover}
 #photoNav span{padding:7px 9px}
 #photoNav .on{outline:2px solid #26473f;outline-offset:1px}
@@ -31,9 +32,13 @@ aside.gallery #tools,aside.gallery #tip,aside.gallery .pair,aside.gallery #seePh
 @media(orientation:landscape) and (max-height:540px){#photoNav{grid-template-columns:1fr 1fr}}
 body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{appearance:none;background:#fffef9 url("chevron.svg") no-repeat right 12px center;padding-right:30px}#desc,nav button,#tip,button{font-size:14px}main.gallery #lightPanel,main.gallery .lil-gui{display:none!important}main .lil-gui button{padding:0;border:none}main .lil-gui input{margin:0} 
 #colourBlock{margin:10px 0 12px}
-#colourBlock.existingOnly{display:none}
+#colourBlock.existingOnly,aside.gallery #colourBlock{display:none}
 #colourBlock small{display:block;margin:0 0 7px;padding:0;border:0;color:#40554d;font:13px Arial}
+#cabOrder{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:5px 0}
+#cabOrder button{font:12px/1.2 Arial;padding:6px 2px;min-height:40px}
+#cabOrder button[aria-pressed=true]{background:#234b40;color:white}
 #palette{display:flex;gap:3px}
+#palette.flipped button::before{background:linear-gradient(var(--finish) 0 37%,#f2ead9 37%)}
 #palette button{flex:1;min-width:0;border:1px solid transparent;padding:4px 1px;background:none;font:11px Arial;color:#273932;border-radius:6px;line-height:13px}
 #palette button::before{content:'';display:block;width:30px;height:30px;border-radius:50%;background:linear-gradient(#f2ead9 0 37%,var(--finish) 37%);margin:0 auto 4px;border:1px solid #0002}
 #palette button[aria-pressed=true]{border-color:#265248;background:#e5ede5}
@@ -45,17 +50,94 @@ aside.gallery #review{display:none}
 #review p{margin:8px 0}
 #review #trade{color:#784526}
 #review .actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-</style><main><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
+#floorBox{margin:10px 0 8px}aside.gallery #floorBox{display:none}
+#floorFinish{font:inherit;color:#203f36;padding:9px 7px;background:#fffef9;width:100%;border:1px solid #97a79e;border-radius:6px}
+#floorBox label{font-size:12px;font-weight:bold;min-height:20px}
+#floorNote{font:12px/1.4 Arial;color:#466158;margin:5px 0}
+@media(pointer:coarse){#floorFinish{font-size:16px;min-height:44px}}
+#colourBlock #counterLabel{margin:10px 0 5px}
+#counterFinish{display:flex;gap:4px}
+#counterFinish button{display:flex;align-items:center;justify-content:center;flex:1;gap:5px;font:12px Arial;padding:5px 1px;min-height:40px}
+#counterFinish button:before{content:"";width:18px;height:18px;border-radius:4px;border:1px solid #0002;background:#eee6d6}
+#counterFinish [data-surface=black]:before{background:#232426}
+#counterFinish [data-surface=wood]:before{background:repeating-linear-gradient(8deg,#bf8d60,#a87144 2px,#cf9c6d 4px)}
+#counterFinish [aria-pressed=true]{border-color:#265248;background:#e5ede5;color:#234b40}
+#patioSides{margin:8px 0;padding:10px 0;border-block:1px solid #c3c9be}
+#patioSides label[for]{font-weight:bold;font-size:13px}
+aside.gallery #patioSides,aside.gallery label:has(#privacy),aside.gallery label:has(#airy){display:none}
+#enclosure{display:block;box-sizing:border-box;width:100%;background:#fffef9;color:#234b40;font-size:14px;padding:10px 4px;border:1px solid #97a79e;border-radius:6px;margin-bottom:6px}
+#weatherControls .actions{display:flex;gap:5px;margin:4px 0}
+#weatherControls button{flex:1;min-height:38px}
+#sideNote{color:#466158;font:13px/1.4 Arial;margin:5px 0}
+@media(pointer:coarse){#enclosure{font-size:16px;max-width:100%}#patioSides label{min-height:38px}}
+#sidePresets{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:4px 0 8px}
+#sidePresets button{min-height:39px}
+#sidePresets button[aria-pressed=true]{background:#234b40;color:#fff}
+#patioImage{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#15231f;container-type:size}
+#patioScene{position:relative;width:min(100cqw,150cqh);aspect-ratio:3/2}
+#patioScene img{position:absolute;inset:0;width:100%;height:100%;touch-action:pinch-zoom}
+#poolArt{clip-path:inset(38% 48.45% 29% 28%)}
+#gardenArt{clip-path:inset(38% 25% 29% 51.5%)}
+.slatted #poolArt{clip-path:inset(42.6% 48.45% 29% 28%)}
+.slatted #gardenArt{clip-path:inset(42.5% 25% 29% 51.5%)}
+#patioCaption,#patioBack{position:absolute;color:#fff;background:#13251fee;border-radius:24px;padding:10px 15px;font:600 14px Arial}
+#patioCaption{top:12px;right:12px}
+#patioImage{z-index:1000}
+#patioScene #poolArt[data-key=glassup]{clip-path:polygon(28% 43%,46% 43%,46% 39%,51.55% 39%,51.55% 71%,28% 71%)}
+#patioScene #gardenArt[data-key=glassup]{clip-path:polygon(51.5% 39%,56% 39%,56% 43%,75% 43%,75% 71%,51.5% 71%)}
+#patioScene #poolArt[data-key=shadesup]{clip-path:inset(38% 48.45% 57.4% 28%)}
+#patioScene #gardenArt[data-key=shadesup]{clip-path:inset(38% 25% 57.4% 51.5%)}
+aside.patioPhoto:has(#weatherControls:not([hidden])) label:has(#privacy){display:none}
+
+#patioBack{bottom:12px;right:12px;min-height:42px}
+aside.patioPhoto :is(nav,#tools,#desc,#tip,.pair,details:not(#finishPanel),#seePhoto,label:has(#airy)),main.patioPhoto :is(footer,#pad){display:none!important}
+aside.patioPhoto #weatherControls .actions{display:none}
+aside:is(.gallery,.patioPhoto) #followRow, #tools:empty {display:none}
+#followRow{font-size:13px;color:#274f43;margin:5px 0 9px;min-height:28px}
+#tools:not(:has(> :not([hidden]))){display:none}
+
+#patioSides #brickChoice{display:flex;align-items:center;gap:6px;color:#254b40;font-size:14px;line-height:1.35;margin:4px 0 12px}
+#brickArt{opacity:0;pointer-events:none}
+
+#patioCoat,#photoCoat{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain}
+#finishLink{width:100%;margin-top:6px}
+#finishPanel{border:1px solid #c6cec3;border-radius:8px;background:#fffdf6;padding:10px 11px;margin:6px 0 10px}
+#finishPanel summary{font:600 14px Arial;color:#254b40;cursor:pointer}
+#finishPanel label{display:flex;align-items:center;font-size:13px;line-height:1.4;gap:5px;margin:10px 0}
+#finishPanel label:after{content:'';width:16px;height:16px;flex:none;border-radius:4px;background:#97958e;margin-left:auto}
+#finishPanel label:first-of-type:after{background:repeating-linear-gradient(#9b7159 0 4px,#c4a892 4px 5px)}
+#finishPanel label:last-of-type:after{background:#14181a}
+#finishNote{font-size:12px;line-height:1.4;color:#55685f;margin:6px 0 0}
+</style><main><div id=patioImage hidden>
+<div id=patioScene role=img><img id=siteArt alt=""><img id=poolArt alt=""><img id=gardenArt alt=""><img id=brickArt hidden alt=""><canvas id=patioCoat width=1536 height=1024 hidden></canvas></div>
+<span id=patioCaption aria-live=polite></span><button id=patioBack>Back to 3D</button></div><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><canvas id=photoCoat width=1536 height=1024 hidden></canvas><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
 <b>Our Home Renovation &nbsp; / &nbsp; Concept 10</b>
 <div id=areaBar><label for=area>Explore by area</label><select id=area aria-label="Explore by area"></select></div>
-<button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><details id="review" hidden><summary id="reviewTitle"></summary><p id="reason"></p><p id="trade"></p><div class="actions"><button id="reviewPlan">Kitchen plan</button><button id="reviewStore">See storage</button></div></details><nav></nav><p id=desc></p>
 <div class=pair><button id=orbit class=on>Orbit</button><button id=fps>Walk · F</button></div>
+<label id=followRow><input id=follow type=checkbox checked>Follow my location in Walk</label>
+<details id=finishPanel hidden>
+<summary>Exterior finishes</summary>
+<label><input id=stockBrick type=checkbox>Budget brick · Braai &amp; chimney</label>
+<label><input id=paintBraai type=checkbox checked>Grey paint · Whole braai &amp; chimney</label>
+<label><input id=paintBase type=checkbox checked>Grey cement base · House &amp; patio</label>
+<label><input id=metalFrames type=checkbox>Black aluminium window frames</label>
+<p id=finishNote></p><button id=finishLink hidden></button>
+</details>
+<button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><details id="review" hidden><summary id="reviewTitle"></summary><p id="reason"></p><p id="trade"></p><div class="actions"><button id="reviewPlan">Kitchen plan</button><button id="reviewStore">See storage</button></div></details><nav></nav><p id=desc></p>
+
 <label><input type=checkbox id=drive checked> Show car route and open gates</label>
 <div style="display:flex;align-items:center;gap:6px;font-size:12px">Street<input id=travel type=range min=0 max=100 value=47 style="flex:1;min-width:0">Parking</div>
 <label><input id=pit type=checkbox checked> Fire bowl and four chairs</label>
 <label><input id=hard type=checkbox> Paving instead of gravel surround</label>
 
-<div id=colourBlock><small>Warm white uppers · Choose the base colour</small><div id=palette role=group aria-label="Lower cupboard colour"></div></div>
+<div id=floorBox><label for=floorFinish>Kitchen floor · 3D</label><select id=floorFinish aria-describedby=floorNote><option value=0>Weathered oak · House vinyl</option><option value=1>Warm white · Tile</option><option value=2>Greige limestone · Tile</option><option value=3>Fine terrazzo · Tile</option><option value=4>Smoky slate · Tile</option></select><p id=floorNote></p></div>
+<div id=colourBlock><small>Cupboard colours</small><div id=cabOrder role=group aria-label="Cupboard colour placement"><button data-order="below" aria-pressed="true">Colour below</button><button data-order="above" aria-pressed="false">Colour above</button><button data-order="white" aria-pressed="false">All white</button></div><div id=palette role=group aria-label="Cupboard colour"></div>
+<small id="counterLabel">Countertops</small>
+<div id="counterFinish" role="group" aria-labelledby="counterLabel">
+<button data-surface="black" aria-pressed="false">Black</button>
+<button data-surface="wood" aria-pressed="false">Wood</button>
+<button data-surface="white" aria-pressed="true">White</button>
+</div></div>
 <label><input type=checkbox id=park> Park trolley towards dining</label><label><input type=checkbox id=dish> Open dishwasher</label><label><input type=checkbox id=cold> Open fridge door</label>
 <label><input type=checkbox checked id=bench> Rolling basket bench</label>
 <div class=pair><button id=before>Existing</button><button id=after class=on>A · End fridge</button><button id=longBench>B · End cooker</button><button id=splitCook>C · Side fridge</button><button id=endSink style="grid-column:1/-1">D · Double sink</button></div>
@@ -75,8 +157,28 @@ aside.gallery #review{display:none}
 <label><input id=cut type=checkbox> Lift house roof</label>
 <label><input id=proposal type=checkbox checked> Patio extension</label>
 <label><input id=canopy type=checkbox checked> Metal and opal roof</label>
-<label><input id=privacy type=checkbox checked> Timber screen and return</label>
-<label><input id=airy type=checkbox> Wider gaps between slats</label>
+<div id=patioSides>
+<label id=brickChoice><input type=checkbox id=brickReturn checked>Full-height brick from braai to garden corner</label>
+<label for=enclosure>Garden front &amp; pool side</label>
+<select id=enclosure>
+<option value=timber>Timber slats</option>
+<option value=shades>Roll-ups · Clear windows</option>
+<option value=glass>Black aluminium · Stacking glass</option>
+</select>
+<div id=sidePresets role=group aria-label="Sides to cover"><button data-mask=1>Garden only</button><button data-mask=2>Pool only</button><button data-mask=3>Both sides</button><button data-mask=0>Both open</button></div>
+<div id=timberExtras>
+<label><input type=checkbox id=frontSlats> Slats in adjacent garden opening</label>
+<label><input type=checkbox id=poolSlats> Pool-side slats</label>
+</div>
+<div id=weatherControls hidden>
+<div class=actions><button id=bothOpen>Open both</button><button id=bothShut>Close both</button></div>
+<label><input type=checkbox checked id=gardenClosed> <span id=gardenLabel></span></label>
+<label><input type=checkbox checked id=poolClosed> <span id=poolLabel></span></label>
+</div>
+<p id=sideNote></p>
+</div>
+<label><input id=privacy type=checkbox checked> <span id=privacyText>Timber screen and return</span></label>
+<label><input id=airy type=checkbox checked> Wider gaps between slats</label>
 <label><input id=route type=checkbox> Show walking routes</label>
 <small>Locations are scaled from photographed plans. The gate is at the garden end of the panhandle. The approach is estimated at 23.4° to the garden boundary, with level paving and assumed 1.88 m outer walls. The neighbouring driveway width, paving and end position are estimates. The route shows a sample car, not a certified turning assessment. Gold leads from the drive, blue to the pool. The visitor test samples the head and shoulders from the camera, ignoring glass. The model assumes a 1.60 m standing eye height. Check actual positions, levels and clearances on site. Interior and dimensions estimated from photos and plans. Renovation assumes the short tiled fridge divider can be removed. Verify structure, services and appliance clearances before construction.</small></aside>
 <script src="viewer.js"></script></html>
