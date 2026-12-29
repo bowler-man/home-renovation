@@ -39,10 +39,16 @@ body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{
 #palette button[aria-pressed=true]{border-color:#265248;background:#e5ede5}
 #palette button:hover{background:#e5ede5}
 @media(max-width:1150px){#palette button{font-size:10px;overflow-wrap:anywhere}}
+aside.gallery #review{display:none}
+#review{background:#e5ebe3;border:1px solid #b4c3b4;border-radius:8px;padding:9px 10px;margin:8px 0;color:#254b40;font-size:13px;line-height:1.42}
+#review summary{font-weight:600;cursor:pointer}
+#review p{margin:8px 0}
+#review #trade{color:#784526}
+#review .actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 </style><main><div id=photoPanel hidden><img id=concept alt="Proposed design" draggable=false><span id=photoLabel aria-live=polite></span><button id=previousImage aria-label="Previous concept image">‹</button><button id=nextImage aria-label="Next concept image">›</button><button id=back3d>View in 3D</button></div><div id=pad><button data-key=ArrowUp aria-label=Forward>↑</button><button data-key=KeyA aria-label=Left>←</button><button data-key=ArrowDown aria-label=Back>↓</button><button data-key=KeyD aria-label=Right>→</button></div><footer>Drag to orbit &nbsp; / &nbsp; Scroll to zoom &nbsp; / &nbsp; Right-drag to pan</footer></main><aside>
 <b>Our Home Renovation &nbsp; / &nbsp; Concept 10</b>
 <div id=areaBar><label for=area>Explore by area</label><select id=area aria-label="Explore by area"></select></div>
-<button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><nav></nav><p id=desc></p>
+<button id=seePhoto>Realistic views</button><div id=photoNav hidden></div><details id="review" hidden><summary id="reviewTitle"></summary><p id="reason"></p><p id="trade"></p><div class="actions"><button id="reviewPlan">Kitchen plan</button><button id="reviewStore">See storage</button></div></details><nav></nav><p id=desc></p>
 <div class=pair><button id=orbit class=on>Orbit</button><button id=fps>Walk · F</button></div>
 <label><input type=checkbox id=drive checked> Show car route and open gates</label>
 <div style="display:flex;align-items:center;gap:6px;font-size:12px">Street<input id=travel type=range min=0 max=100 value=47 style="flex:1;min-width:0">Parking</div>
@@ -50,9 +56,10 @@ body{font-size:16px}aside>b:first-child{font-size:12px;letter-spacing:1px}#area{
 <label><input id=hard type=checkbox> Paving instead of gravel surround</label>
 
 <div id=colourBlock><small>Warm white uppers · Choose the base colour</small><div id=palette role=group aria-label="Lower cupboard colour"></div></div>
+<label><input type=checkbox id=park> Park trolley towards dining</label><label><input type=checkbox id=dish> Open dishwasher</label><label><input type=checkbox id=cold> Open fridge door</label>
 <label><input type=checkbox checked id=bench> Rolling basket bench</label>
-<div class=pair><button id=before>Existing</button><button id=after class=on>Proposed</button></div>
-<label><input type=checkbox checked id=office> Open office double doors</label><label><input type=checkbox id=corner> Open both corner cupboards</label><label><input type=checkbox checked id=tasks> Under-cabinet lighting</label><label><input type=checkbox checked id=kit> Baking equipment</label><label>Open storage <select style="padding:5px;border:1px solid #b2b9a9;background:#fffdf6;color:#254b40" id=storage><option value="0">Closed</option><option value="1">Four deep drawers</option><option value="2">Breakfast counter</option><option value="3">End wall</option></select></label><div id=tip>Arrow keys start the walkthrough. Drag to orbit.</div>
+<div class=pair><button id=before>Existing</button><button id=after class=on>A · End fridge</button><button id=longBench>B · End cooker</button><button id=splitCook>C · Side fridge</button><button id=endSink style="grid-column:1/-1">D · Double sink</button></div>
+<label><input type=checkbox checked id=office> Open office double doors</label><label><input type=checkbox id=corner> Open both corner cupboards</label><label><input type=checkbox checked id=tasks> Under-cabinet lighting</label><label><input type=checkbox checked id=kit> Baking equipment</label><label>Open storage <select style="padding:5px;border:1px solid #b2b9a9;background:#fffdf6;color:#254b40" id=storage><option value="0">Closed</option><option value="1">Four deep drawers</option><option value="2">Breakfast counter</option><option value="3">Task storage</option><option value="4">Tray pull-outs</option></select></label><div id=tip>Arrow keys start the walkthrough. Drag to orbit.</div>
 <b>Test the view</b>
 <label><input id=slider type=checkbox checked> Slide door open</label>
 <label><input id=visitor type=checkbox checked> Visitor in red</label>
